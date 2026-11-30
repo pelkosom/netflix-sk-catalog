@@ -1,0 +1,10 @@
+{
+  "name": "netflix-sk-catalog",
+  "version": "1.0.0",
+  "description": "Netflix Slovakia CSFD Rating ≥75% Interactive Catalog",
+  "private": true,
+  "scripts": {
+    "dev": "python3 -m http.server 8000",
+    "build": "python3 build.py"
+  }
+}
