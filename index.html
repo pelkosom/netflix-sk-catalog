@@ -13,23 +13,10 @@
     h1 { font-size: 2rem; margin-bottom: 0.5rem; color: #fff; }
     .subtitle { font-size: 1rem; color: #999; margin-bottom: 1rem; }
     
-    .featured-section {
-      margin-bottom: 3rem;
-    }
-    .featured-title {
-      font-size: 1.3rem;
-      font-weight: 600;
-      margin-bottom: 1.5rem;
-      color: #fff;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-    .featured-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 1.5rem;
-      margin-bottom: 3rem;
-    }
+    .featured-section { margin-bottom: 3rem; }
+    .featured-title { font-size: 1.3rem; font-weight: 600; margin-bottom: 1.5rem; color: #fff; text-transform: uppercase; letter-spacing: 0.05em; }
+    .featured-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 3rem; }
+    
     .featured-card {
       position: relative;
       aspect-ratio: 2/3;
@@ -38,54 +25,19 @@
       cursor: pointer;
       transition: transform 0.3s, box-shadow 0.3s;
       border: 2px solid transparent;
-    }
-    .featured-card:hover {
-      transform: scale(1.05);
-      box-shadow: 0 12px 32px rgba(229, 9, 20, 0.4);
-      border-color: #e50914;
-    }
-    .featured-card-bg {
-      position: absolute;
-      inset: 0;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-size: 5rem;
-      font-weight: bold;
-      color: rgba(255,255,255,0.1);
+      text-align: center;
+      padding: 1rem;
     }
+    .featured-card:hover { transform: scale(1.05); box-shadow: 0 12px 32px rgba(229, 9, 20, 0.4); border-color: #e50914; }
     .featured-card-netflix { background: linear-gradient(135deg, #e50914 0%, #831010 100%); }
     .featured-card-hbomax { background: linear-gradient(135deg, #2bcf3c 0%, #1a7a26 100%); }
     .featured-card-skyshowtime { background: linear-gradient(135deg, #0066ff 0%, #003d99 100%); }
-    .featured-card-info {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: linear-gradient(to top, rgba(0,0,0,0.9), rgba(0,0,0,0));
-      padding: 1.5rem 1rem 1rem;
-      z-index: 10;
-    }
-    .featured-card-title {
-      font-weight: 700;
-      font-size: 0.95rem;
-      line-height: 1.3;
-      margin-bottom: 0.5rem;
-    }
-    .featured-card-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.8rem;
-      color: #ccc;
-    }
-    .featured-card-rating {
-      background: rgba(74, 222, 128, 0.2);
-      color: #4ade80;
-      padding: 0.3rem 0.6rem;
-      border-radius: 3px;
-      font-weight: 600;
-    }
+    .featured-card-title { font-weight: 700; font-size: 1.1rem; margin-bottom: 0.5rem; }
+    .featured-card-rating { font-size: 0.9rem; color: #4ade80; font-weight: 600; }
     
     .stats { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; }
     .stat { background: #1a1a1a; padding: 1.25rem; border-radius: 8px; border-left: 4px solid #e50914; flex: 1; min-width: 150px; }
@@ -94,7 +46,7 @@
     
     .controls { 
       display: grid; 
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
       gap: 1rem; 
       margin-bottom: 2rem;
       background: #1a1a1a;
@@ -112,37 +64,12 @@
       border-radius: 4px;
       font-size: 0.95rem;
     }
-    input::placeholder { color: #666; }
     input:focus, select:focus { outline: none; border-color: #e50914; box-shadow: 0 0 8px rgba(229, 9, 20, 0.3); }
     
-    button { 
-      background: #e50914; 
-      color: white; 
-      border: none; 
-      padding: 0.75rem 1.5rem; 
-      border-radius: 4px; 
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 0.95rem;
-      transition: background 0.2s;
-    }
-    button:hover { background: #c40812; }
-    
-    .info-bar {
-      background: #1a2a1a;
-      border-left: 4px solid #4ade80;
-      padding: 1rem;
-      border-radius: 4px;
-      margin-bottom: 1.5rem;
-      font-size: 0.95rem;
-    }
+    .info-bar { background: #1a2a1a; border-left: 4px solid #4ade80; padding: 1rem; border-radius: 4px; margin-bottom: 1.5rem; font-size: 0.95rem; }
     .info-bar strong { color: #4ade80; }
     
-    .grid { 
-      display: grid; 
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
-      gap: 1.5rem;
-    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
     
     .card { 
       background: #1a1a1a; 
@@ -154,11 +81,7 @@
       display: flex;
       flex-direction: column;
     }
-    .card:hover { 
-      transform: translateY(-6px); 
-      border-color: #e50914;
-      box-shadow: 0 8px 24px rgba(229, 9, 20, 0.2);
-    }
+    .card:hover { transform: translateY(-6px); border-color: #e50914; box-shadow: 0 8px 24px rgba(229, 9, 20, 0.2); }
     
     .card-poster { 
       position: relative; 
@@ -170,61 +93,22 @@
       justify-content: center;
       font-size: 3rem;
     }
-    .card-rating { 
-      position: absolute; 
-      top: 10px; 
-      right: 10px; 
-      background: rgba(0,0,0,0.8); 
-      color: #4ade80; 
-      padding: 0.5rem 0.75rem; 
-      border-radius: 4px; 
-      font-size: 0.9rem;
-      font-weight: bold;
-    }
-    .card-platform {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      padding: 0.4rem 0.8rem;
-      border-radius: 4px;
-      font-size: 0.75rem;
-      font-weight: bold;
-      color: white;
-    }
+    .card-rating { position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.8); color: #4ade80; padding: 0.5rem 0.75rem; border-radius: 4px; font-size: 0.9rem; font-weight: bold; }
+    .card-platform { position: absolute; top: 10px; left: 10px; padding: 0.4rem 0.8rem; border-radius: 4px; font-size: 0.75rem; font-weight: bold; color: white; }
     .card-platform.netflix { background: #e50914; }
     .card-platform.hbomax { background: #2bcf3c; }
     .card-platform.skyshowtime { background: #0066ff; }
     
-    .card-content {
-      padding: 1rem;
-      display: flex;
-      flex-direction: column;
-      flex-grow: 1;
-    }
+    .card-content { padding: 1rem; display: flex; flex-direction: column; flex-grow: 1; }
     .card-title { font-weight: 600; font-size: 1rem; margin-bottom: 0.5rem; }
     .card-meta { font-size: 0.85rem; color: #999; margin-bottom: 0.75rem; }
     .card-genres { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
-    .tag { 
-      background: #262626; 
-      color: #aaa; 
-      padding: 0.3rem 0.6rem; 
-      border-radius: 3px; 
-      font-size: 0.75rem;
-    }
+    .tag { background: #262626; color: #aaa; padding: 0.3rem 0.6rem; border-radius: 3px; font-size: 0.75rem; }
     .card-url { margin-top: auto; }
-    .card-url a { 
-      color: #e50914; 
-      text-decoration: none; 
-      font-size: 0.9rem;
-      transition: color 0.2s;
-    }
+    .card-url a { color: #e50914; text-decoration: none; font-size: 0.9rem; }
     .card-url a:hover { color: #fff; }
     
-    .no-results {
-      text-align: center;
-      padding: 3rem 1rem;
-      color: #999;
-    }
+    .no-results { text-align: center; padding: 3rem 1rem; color: #999; }
     .no-results-icon { font-size: 4rem; margin-bottom: 1rem; }
     
     .range-label { display: flex; justify-content: space-between; align-items: center; }
@@ -274,6 +158,15 @@
       </div>
       
       <div class="control-group">
+        <label for="typeFilter">📺 Typ</label>
+        <select id="typeFilter">
+          <option value="">Všetky</option>
+          <option value="serial">Seriály</option>
+          <option value="film">Filmy</option>
+        </select>
+      </div>
+      
+      <div class="control-group">
         <div class="range-label">
           <label for="minRating">⭐ Minimálny rating</label>
           <span class="range-value" id="ratingVal">75%</span>
@@ -282,7 +175,7 @@
       </div>
       
       <div class="control-group">
-        <label for="platformFilter">📺 Platforma</label>
+        <label for="platformFilter">📡 Platforma</label>
         <select id="platformFilter">
           <option value="">Všetky platformy</option>
           <option value="Netflix">Netflix</option>
@@ -300,7 +193,7 @@
     </div>
     
     <div id="infoBar" class="info-bar" style="display: none;">
-      Nájdených <strong id="resultCount">0</strong> seriálov podľa filtrov.
+      Nájdených <strong id="resultCount">0</strong> titulov podľa filtrov.
     </div>
     
     <div id="grid" class="grid"></div>
@@ -312,6 +205,7 @@
     function init() {
       const grid = document.getElementById('grid');
       const search = document.getElementById('search');
+      const typeFilter = document.getElementById('typeFilter');
       const minRating = document.getElementById('minRating');
       const platformFilter = document.getElementById('platformFilter');
       const genreFilter = document.getElementById('genreFilter');
@@ -326,7 +220,7 @@
       document.getElementById('hboCount').textContent = data.filter(d => d.platform === 'HBO Max').length;
       document.getElementById('skyCount').textContent = data.filter(d => d.platform === 'SkyShowtime').length;
       
-      // Featured section — top 12 seriálov
+      // Featured section — top 12 seriálov per platforma
       const topData = [...data].sort((a,b) => b.rating - a.rating).slice(0, 12);
       const platforms = {};
       topData.forEach(item => {
@@ -341,15 +235,10 @@
         featuredHTML += '<div class="featured-grid">';
         items.slice(0, 4).forEach(item => {
           featuredHTML += `
-            <div class="featured-card featured-card-${platformClass}">
-              <div class="featured-card-bg">🎬</div>
-              <div class="featured-card-info">
-                <div class="featured-card-title">${item.title}</div>
-                <div class="featured-card-meta">
-                  <span>${item.year}</span>
-                  <span class="featured-card-rating">${item.rating}%</span>
-                </div>
-              </div>
+            <div class="featured-card featured-card-${platformClass}" onclick="document.getElementById('search').value=''; document.getElementById('platformFilter').value='${item.platform}'; render();">
+              <div class="featured-card-title">${item.title}</div>
+              <div class="featured-card-rating">⭐ ${item.rating}%</div>
+              <div style="font-size: 0.8rem; color: rgba(255,255,255,0.7); margin-top: 0.5rem;">${item.year}</div>
             </div>
           `;
         });
@@ -367,23 +256,24 @@
         genreFilter.appendChild(opt);
       });
       
-      // Platform color helper
       function getPlatformClass(platform) {
         return platform.toLowerCase().replace(' ', '');
       }
       
       function render() {
         const q = search.value.toLowerCase();
+        const type = typeFilter.value;
         const minR = parseInt(minRating.value);
         const genre = genreFilter.value;
         const platform = platformFilter.value;
         
         const filtered = data.filter(item => {
           const matchSearch = !q || item.title.toLowerCase().includes(q) || item.genres.some(g => g.toLowerCase().includes(q));
+          const matchType = !type || item.type === type;
           const matchRating = item.rating >= minR;
           const matchGenre = !genre || item.genres.includes(genre);
           const matchPlatform = !platform || item.platform === platform;
-          return matchSearch && matchRating && matchGenre && matchPlatform;
+          return matchSearch && matchType && matchRating && matchGenre && matchPlatform;
         }).sort((a,b) => b.rating - a.rating);
         
         resultCount.textContent = filtered.length;
@@ -393,7 +283,7 @@
           grid.innerHTML = `
             <div class="no-results" style="grid-column: 1 / -1;">
               <div class="no-results-icon">🔍</div>
-              <p>Žiadne seriály nenájdené. Skúste zmeniť filtre.</p>
+              <p>Žiadne tituly nenájdené. Skúste zmeniť filtre.</p>
             </div>
           `;
           return;
@@ -408,12 +298,12 @@
             </div>
             <div class="card-content">
               <div class="card-title">${item.title}</div>
-              <div class="card-meta">${item.year} • ${item.type}</div>
+              <div class="card-meta">${item.year} • ${item.type === 'serial' ? 'Seriál' : 'Film'}</div>
               <div class="card-genres">
                 ${item.genres.map(g => `<span class="tag">${g}</span>`).join('')}
               </div>
               <div class="card-url">
-                <a href="${item.url}" target="_blank">Otvoriť na ${item.platform} →</a>
+                <a href="${item.url}" target="_blank">🔗 Otvoriť →</a>
               </div>
             </div>
           </div>
@@ -421,6 +311,7 @@
       }
       
       search.addEventListener('input', render);
+      typeFilter.addEventListener('change', render);
       minRating.addEventListener('input', e => {
         ratingVal.textContent = e.target.value + '%';
         render();
