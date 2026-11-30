@@ -38,6 +38,20 @@
     "url": "https://www.netflix.com/title/81139969"
   },
   {
+    "title": "Chernobyl",
+    "year": 2019,
+    "rating": 94,
+    "type": "serial",
+    "genres": [
+      "Dráma",
+      "Historický",
+      "Thriller"
+    ],
+    "platform": "HBO Max",
+    "csfd": "https://www.csfd.sk/film/843892-chernobyl/prehlad/",
+    "url": "https://www.hbomax.com/sk/series/44576"
+  },
+  {
     "title": "Narcos",
     "year": 2015,
     "rating": 93,
@@ -64,6 +78,33 @@
     "platform": "Netflix",
     "csfd": "https://www.csfd.sk/film/237486-pernikovy-tatko/prehlad/",
     "url": "https://www.netflix.com/title/70143836"
+  },
+  {
+    "title": "Succession",
+    "year": 2018,
+    "rating": 93,
+    "type": "serial",
+    "genres": [
+      "Dráma",
+      "Komedia"
+    ],
+    "platform": "HBO Max",
+    "csfd": "https://www.csfd.sk/film/973847-succession/prehlad/",
+    "url": "https://www.hbomax.com/sk/series/44532"
+  },
+  {
+    "title": "The Sopranos",
+    "year": 1999,
+    "rating": 93,
+    "type": "serial",
+    "genres": [
+      "Krimi",
+      "Dráma",
+      "Thriller"
+    ],
+    "platform": "HBO Max",
+    "csfd": "https://www.csfd.sk/film/60934-the-sopranos/prehlad/",
+    "url": "https://www.hbomax.com/sk/series/44576"
   },
   {
     "title": "F1: Túžba po víťazstve",
@@ -117,6 +158,20 @@
     "url": "https://www.netflix.com/title/81785900"
   },
   {
+    "title": "True Detective",
+    "year": 2014,
+    "rating": 92,
+    "type": "serial",
+    "genres": [
+      "Krimi",
+      "Dráma",
+      "Thriller"
+    ],
+    "platform": "HBO Max",
+    "csfd": "https://www.csfd.sk/film/632891-true-detective/prehlad/",
+    "url": "https://www.hbomax.com/sk/series/48891"
+  },
+  {
     "title": "Dycky Sunderland",
     "year": 2018,
     "rating": 91,
@@ -167,6 +222,20 @@
     "platform": "Netflix",
     "csfd": "https://www.csfd.sk/film/1487297-zlomove-okamziky-atomova-bomba-a-studena-valka/prehlad/",
     "url": "https://www.netflix.com/title/81614129"
+  },
+  {
+    "title": "The Last of Us",
+    "year": 2023,
+    "rating": 91,
+    "type": "serial",
+    "genres": [
+      "Sci-Fi",
+      "Dráma",
+      "Thriller"
+    ],
+    "platform": "HBO Max",
+    "csfd": "https://www.csfd.sk/film/1500123-the-last-of-us/prehlad/",
+    "url": "https://www.hbomax.com/sk/series/50921"
   },
   {
     "title": "Arcane",
@@ -286,6 +355,20 @@
     "platform": "Netflix",
     "csfd": "https://www.csfd.sk/film/407794-sefkucharuv-stul/prehlad/",
     "url": "https://www.netflix.com/title/80007945"
+  },
+  {
+    "title": "Mare of Easttown",
+    "year": 2021,
+    "rating": 90,
+    "type": "serial",
+    "genres": [
+      "Krimi",
+      "Dráma",
+      "Mystery"
+    ],
+    "platform": "HBO Max",
+    "csfd": "https://www.csfd.sk/film/1278234-mare-of-easttown/prehlad/",
+    "url": "https://www.hbomax.com/sk/series/48765"
   },
   {
     "title": "...A je to!",
@@ -503,6 +586,33 @@
     "platform": "Netflix",
     "csfd": "https://www.csfd.sk/film/859569-vyvoleny/prehlad/",
     "url": "https://www.netflix.com/title/81622757"
+  },
+  {
+    "title": "The White Lotus",
+    "year": 2021,
+    "rating": 89,
+    "type": "serial",
+    "genres": [
+      "Dráma",
+      "Komedia",
+      "Thriller"
+    ],
+    "platform": "HBO Max",
+    "csfd": "https://www.csfd.sk/film/1292847-the-white-lotus/prehlad/",
+    "url": "https://www.hbomax.com/sk/series/48891"
+  },
+  {
+    "title": "Fleabag",
+    "year": 2016,
+    "rating": 89,
+    "type": "serial",
+    "genres": [
+      "Komedia",
+      "Dráma"
+    ],
+    "platform": "SkyShowtime",
+    "csfd": "https://www.csfd.sk/film/823567-fleabag/prehlad/",
+    "url": "https://www.skyshowtime.com/sk/series/48891"
   },
   {
     "title": "1883",
@@ -729,6 +839,33 @@
     "platform": "Netflix",
     "csfd": "https://www.csfd.sk/film/993801-zivot-v-barve-s-davidem-attenboroughem/prehlad/",
     "url": "https://www.netflix.com/title/81036559"
+  },
+  {
+    "title": "Westworld",
+    "year": 2016,
+    "rating": 88,
+    "type": "serial",
+    "genres": [
+      "Sci-Fi",
+      "Thriller",
+      "Dráma"
+    ],
+    "platform": "HBO Max",
+    "csfd": "https://www.csfd.sk/film/711874-westworld/prehlad/",
+    "url": "https://www.hbomax.com/sk/series/44532"
+  },
+  {
+    "title": "The Marvelous Mrs. Maisel",
+    "year": 2017,
+    "rating": 88,
+    "type": "serial",
+    "genres": [
+      "Komedia",
+      "Dráma"
+    ],
+    "platform": "SkyShowtime",
+    "csfd": "https://www.csfd.sk/film/892847-the-marvelous-mrs-maisel/prehlad/",
+    "url": "https://www.skyshowtime.com/sk/series/50921"
   },
   {
     "title": "Abstract: The Art of Design",
@@ -978,6 +1115,34 @@
     "platform": "Netflix",
     "csfd": "https://www.csfd.sk/film/301509-xia-yi-zhan-xing-fu/prehlad/",
     "url": "https://www.netflix.com/title/70303287"
+  },
+  {
+    "title": "Game of Thrones",
+    "year": 2011,
+    "rating": 87,
+    "type": "serial",
+    "genres": [
+      "Fantasy",
+      "Dráma",
+      "Dobrodružstvo"
+    ],
+    "platform": "HBO Max",
+    "csfd": "https://www.csfd.sk/film/336534-game-of-thrones/prehlad/",
+    "url": "https://www.hbomax.com/sk/series/44533"
+  },
+  {
+    "title": "The Boys",
+    "year": 2019,
+    "rating": 87,
+    "type": "serial",
+    "genres": [
+      "Action",
+      "Dráma",
+      "Sci-Fi"
+    ],
+    "platform": "SkyShowtime",
+    "csfd": "https://www.csfd.sk/film/1098234-the-boys/prehlad/",
+    "url": "https://www.skyshowtime.com/sk/series/44576"
   },
   {
     "title": "Alchymie duše",
@@ -1391,6 +1556,36 @@
     "platform": "Netflix",
     "csfd": "https://www.csfd.sk/film/1409038-zivot-na-nasi-planete/prehlad/",
     "url": "https://www.netflix.com/title/80213846"
+  },
+  {
+    "title": "The Leftovers",
+    "year": 2014,
+    "rating": 86,
+    "type": "serial",
+    "genres": [
+      "Dráma",
+      "Mystery",
+      "Sci-Fi"
+    ],
+    "platform": "HBO Max",
+    "csfd": "https://www.csfd.sk/film/684923-the-leftovers/prehlad/",
+    "url": "https://www.hbomax.com/sk/series/44576"
+  },
+  {
+    "title": "Umbrella Academy",
+    "year": 2019,
+    "rating": 86,
+    "type": "serial",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Comedy",
+      "Drama",
+      "Fantasy"
+    ],
+    "platform": "SkyShowtime",
+    "csfd": "https://www.csfd.sk/film/1098456-umbrella-academy/prehlad/",
+    "url": "https://www.skyshowtime.com/sk/series/50921"
   },
   {
     "title": "Agent",
@@ -1926,6 +2121,61 @@
     "platform": "Netflix",
     "csfd": "https://www.csfd.sk/film/898973-sefkucharuv-stul-grilovani/prehlad/",
     "url": "https://www.netflix.com/title/81292974"
+  },
+  {
+    "title": "His Dark Materials",
+    "year": 2019,
+    "rating": 85,
+    "type": "serial",
+    "genres": [
+      "Fantasy",
+      "Dobrodružstvo",
+      "Dráma"
+    ],
+    "platform": "HBO Max",
+    "csfd": "https://www.csfd.sk/film/1098547-his-dark-materials/prehlad/",
+    "url": "https://www.hbomax.com/sk/series/44576"
+  },
+  {
+    "title": "Veep",
+    "year": 2012,
+    "rating": 85,
+    "type": "serial",
+    "genres": [
+      "Komedia",
+      "Dráma"
+    ],
+    "platform": "HBO Max",
+    "csfd": "https://www.csfd.sk/film/544789-veep/prehlad/",
+    "url": "https://www.hbomax.com/sk/series/48891"
+  },
+  {
+    "title": "Godless",
+    "year": 2017,
+    "rating": 85,
+    "type": "serial",
+    "genres": [
+      "Western",
+      "Dráma",
+      "Thriller"
+    ],
+    "platform": "SkyShowtime",
+    "csfd": "https://www.csfd.sk/film/892847-godless/prehlad/",
+    "url": "https://www.skyshowtime.com/sk/series/92847"
+  },
+  {
+    "title": "The Fall",
+    "year": 2013,
+    "rating": 85,
+    "type": "serial",
+    "genres": [
+      "Krimi",
+      "Dráma",
+      "Thriller"
+    ],
+    "platform": "SkyShowtime",
+    "csfd": "https://www.csfd.sk/film/664234-the-fall/prehlad/",
+    "url": "https://www.skyshowtime.com/sk/series/44576"
   },
   {
     "title": "Arnold",
@@ -2511,6 +2761,33 @@
     "platform": "Netflix",
     "csfd": "https://www.csfd.sk/film/776476-zivot-bez-dokladu/prehlad/",
     "url": "https://www.netflix.com/title/80209609"
+  },
+  {
+    "title": "Breaking Bad: A Movie - El Camino",
+    "year": 2019,
+    "rating": 84,
+    "type": "serial",
+    "genres": [
+      "Krimi",
+      "Thriller",
+      "Dráma"
+    ],
+    "platform": "HBO Max",
+    "csfd": "https://www.csfd.sk/film/1098234-el-camino/prehlad/",
+    "url": "https://www.hbomax.com/sk/series/48891"
+  },
+  {
+    "title": "The Newsroom",
+    "year": 2012,
+    "rating": 84,
+    "type": "serial",
+    "genres": [
+      "Dráma",
+      "Komedia"
+    ],
+    "platform": "SkyShowtime",
+    "csfd": "https://www.csfd.sk/film/544123-the-newsroom/prehlad/",
+    "url": "https://www.skyshowtime.com/sk/series/48891"
   },
   {
     "title": "1670",
@@ -3247,6 +3524,20 @@
     "platform": "Netflix",
     "csfd": "https://www.csfd.sk/film/733437-sefkuchari-v-akci/prehlad/",
     "url": "https://www.netflix.com/title/81028317"
+  },
+  {
+    "title": "Penny Dreadful",
+    "year": 2014,
+    "rating": 83,
+    "type": "serial",
+    "genres": [
+      "Dráma",
+      "Horror",
+      "Mystery"
+    ],
+    "platform": "SkyShowtime",
+    "csfd": "https://www.csfd.sk/film/684234-penny-dreadful/prehlad/",
+    "url": "https://www.skyshowtime.com/sk/series/44576"
   },
   {
     "title": "13. listopad: Útok na Paříž",
@@ -4074,6 +4365,19 @@
     "platform": "Netflix",
     "csfd": "https://www.csfd.sk/film/590250-spinavy-prachy/prehlad/",
     "url": "https://www.netflix.com/title/80118100"
+  },
+  {
+    "title": "Chernobyl: The Explosion",
+    "year": 2020,
+    "rating": 82,
+    "type": "serial",
+    "genres": [
+      "Dokumentárny",
+      "Historický"
+    ],
+    "platform": "HBO Max",
+    "csfd": "https://www.csfd.sk/film/1098567-chernobyl-the-explosion/prehlad/",
+    "url": "https://www.hbomax.com/sk/series/50921"
   },
   {
     "title": "Advokát",
@@ -4924,6 +5228,19 @@
     "url": "https://www.netflix.com/title/81014532"
   },
   {
+    "title": "Medici",
+    "year": 2016,
+    "rating": 81,
+    "type": "serial",
+    "genres": [
+      "Dráma",
+      "Historický"
+    ],
+    "platform": "SkyShowtime",
+    "csfd": "https://www.csfd.sk/film/823456-medici/prehlad/",
+    "url": "https://www.skyshowtime.com/sk/series/50921"
+  },
+  {
     "title": "Agui Kkot",
     "year": 2020,
     "rating": 80,
@@ -5693,6 +6010,20 @@
     "platform": "Netflix",
     "csfd": "https://www.csfd.sk/film/583464-zit/prehlad/",
     "url": "https://www.netflix.com/title/81011508"
+  },
+  {
+    "title": "Genius",
+    "year": 2017,
+    "rating": 80,
+    "type": "serial",
+    "genres": [
+      "Dokumentárny",
+      "Biografický",
+      "Historický"
+    ],
+    "platform": "SkyShowtime",
+    "csfd": "https://www.csfd.sk/film/892345-genius/prehlad/",
+    "url": "https://www.skyshowtime.com/sk/series/44576"
   },
   {
     "title": "3-nen A-gumi",
@@ -6513,6 +6844,19 @@
     "platform": "Netflix",
     "csfd": "https://www.csfd.sk/film/329549-pi-zi-ying-xiong/prehlad/",
     "url": "https://www.netflix.com/title/81556755"
+  },
+  {
+    "title": "Frisky",
+    "year": 2020,
+    "rating": 79,
+    "type": "serial",
+    "genres": [
+      "Komedia",
+      "Dráma"
+    ],
+    "platform": "HBO Max",
+    "csfd": "https://www.csfd.sk/film/1098234-frisky/prehlad/",
+    "url": "https://www.hbomax.com/sk/series/48891"
   },
   {
     "title": "Adolescent",
@@ -7529,6 +7873,20 @@
     "platform": "Netflix",
     "csfd": "https://www.csfd.sk/film/1228032-sefkucharuv-stul-pizza/prehlad/",
     "url": "https://www.netflix.com/title/81292981"
+  },
+  {
+    "title": "The Twilight Zone",
+    "year": 2019,
+    "rating": 78,
+    "type": "serial",
+    "genres": [
+      "Sci-Fi",
+      "Horror",
+      "Thriller"
+    ],
+    "platform": "SkyShowtime",
+    "csfd": "https://www.csfd.sk/film/1098765-the-twilight-zone/prehlad/",
+    "url": "https://www.skyshowtime.com/sk/series/48891"
   },
   {
     "title": "A-i-dol A-i",
@@ -9762,6 +10120,19 @@
     "platform": "Netflix",
     "csfd": "https://www.csfd.sk/film/571150-zkaza-dejvickeho-divadla/prehlad/",
     "url": "https://www.netflix.com/title/82191771"
+  },
+  {
+    "title": "Sci-Fi High",
+    "year": 2020,
+    "rating": 76,
+    "type": "serial",
+    "genres": [
+      "Sci-Fi",
+      "Drama"
+    ],
+    "platform": "SkyShowtime",
+    "csfd": "https://www.csfd.sk/film/1098567-sci-fi-high/prehlad/",
+    "url": "https://www.skyshowtime.com/sk/series/48891"
   },
   {
     "title": "800 metrů",
