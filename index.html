@@ -77,7 +77,6 @@
       border-radius: 8px; 
       overflow: hidden; 
       transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
-      cursor: pointer;
       display: flex;
       flex-direction: column;
     }
@@ -104,9 +103,23 @@
     .card-meta { font-size: 0.85rem; color: #999; margin-bottom: 0.75rem; }
     .card-genres { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
     .tag { background: #262626; color: #aaa; padding: 0.3rem 0.6rem; border-radius: 3px; font-size: 0.75rem; }
-    .card-url { margin-top: auto; }
-    .card-url a { color: #e50914; text-decoration: none; font-size: 0.9rem; }
-    .card-url a:hover { color: #fff; }
+    
+    .card-links { display: flex; gap: 0.75rem; margin-top: auto; }
+    .card-link { 
+      flex: 1; 
+      display: inline-block;
+      color: white; 
+      text-decoration: none; 
+      font-size: 0.85rem;
+      padding: 0.6rem;
+      border-radius: 4px;
+      text-align: center;
+      transition: background 0.2s;
+    }
+    .link-platform { background: #e50914; }
+    .link-platform:hover { background: #c40812; }
+    .link-csfd { background: #1a5f7a; }
+    .link-csfd:hover { background: #0d4a62; }
     
     .no-results { text-align: center; padding: 3rem 1rem; color: #999; }
     .no-results-icon { font-size: 4rem; margin-bottom: 1rem; }
@@ -302,8 +315,9 @@
               <div class="card-genres">
                 ${item.genres.map(g => `<span class="tag">${g}</span>`).join('')}
               </div>
-              <div class="card-url">
-                <a href="${item.url}" target="_blank">🔗 Otvoriť →</a>
+              <div class="card-links">
+                <a href="${item.url}" target="_blank" class="card-link link-platform">▶ ${item.platform}</a>
+                <a href="${item.csfd}" target="_blank" class="card-link link-csfd">📺 ČSFD</a>
               </div>
             </div>
           </div>
