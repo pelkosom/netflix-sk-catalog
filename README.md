@@ -1,28 +1,14 @@
-# Netflix Slovakia Katalóg
+# 🎬 Čo kukan — Streaming Katalóg Slovakia
 
-Interaktívny katalóg 815 seriálov dostupných na Netflix SK s CSFD ratingom ≥75%.
+Všetky seriály a filmy z **Netflix, HBO Max, SkyShowtime** s CSFD ratingom ≥75%.
 
-**Vlastnosti:**
-- 🔍 Vyhľadávanie podľa názvu
-- 📊 Filter podľa žánru a minimálneho ratingu
-- 📱 Mobilne optimalizované rozhranie
-- 🎬 Priame odkazy na Netflix
+## Vlastnosti
+- 📺 Multi-platform filter
+- 🔍 Vyhľadávanie
+- ⭐ Minimálny rating filter
+- 🎭 Žáner filter
+- 🔗 Linky na platformy + ČSFD
 
-**Zdroj:** ČSFD.sk Netflix VOD katalóg (november 2026)
+## Deploy
+Live na: https://co-kukat.netlify.app/
 
-## Spustenie
-
-```bash
-npm install
-npm run build  # ak sa použije CF Pages
-```
-
-Alebo prímo otvoriť `index.html` v prehliadači (bez servera).
-
-## Deployment
-
-1. Push do GitHub (private repo)
-2. Cloudflare Pages: `index.html` je static HTML + JSON
-3. Env: žiadne potrebné
-
-Viac: https://developers.cloudflare.com/pages/get-started/
