@@ -13,6 +13,80 @@
     h1 { font-size: 2rem; margin-bottom: 0.5rem; color: #fff; }
     .subtitle { font-size: 1rem; color: #999; margin-bottom: 1rem; }
     
+    .featured-section {
+      margin-bottom: 3rem;
+    }
+    .featured-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+    .featured-card {
+      position: relative;
+      aspect-ratio: 2/3;
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+      border: 2px solid transparent;
+    }
+    .featured-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 12px 32px rgba(229, 9, 20, 0.4);
+      border-color: #e50914;
+    }
+    .featured-card-bg {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      font-weight: bold;
+      color: rgba(255,255,255,0.1);
+    }
+    .featured-card-netflix { background: linear-gradient(135deg, #e50914 0%, #831010 100%); }
+    .featured-card-hbomax { background: linear-gradient(135deg, #2bcf3c 0%, #1a7a26 100%); }
+    .featured-card-skyshowtime { background: linear-gradient(135deg, #0066ff 0%, #003d99 100%); }
+    .featured-card-info {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.9), rgba(0,0,0,0));
+      padding: 1.5rem 1rem 1rem;
+      z-index: 10;
+    }
+    .featured-card-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      line-height: 1.3;
+      margin-bottom: 0.5rem;
+    }
+    .featured-card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: #ccc;
+    }
+    .featured-card-rating {
+      background: rgba(74, 222, 128, 0.2);
+      color: #4ade80;
+      padding: 0.3rem 0.6rem;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+    
     .stats { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; }
     .stat { background: #1a1a1a; padding: 1.25rem; border-radius: 8px; border-left: 4px solid #e50914; flex: 1; min-width: 150px; }
     .stat-val { font-size: 1.8rem; font-weight: bold; color: #e50914; }
@@ -158,6 +232,7 @@
     
     @media (max-width: 768px) {
       .grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+      .featured-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
       h1 { font-size: 1.5rem; }
       .stats { flex-direction: column; }
     }
@@ -169,6 +244,9 @@
       <h1>🎬 Streaming Katalóg Slovakia</h1>
       <p class="subtitle">Netflix • HBO Max • SkyShowtime — CSFD Rating ≥75%</p>
     </header>
+    
+    <!-- Featured Section -->
+    <div class="featured-section" id="featuredSection"></div>
     
     <div class="stats">
       <div class="stat">
@@ -240,12 +318,44 @@
       const ratingVal = document.getElementById('ratingVal');
       const infoBar = document.getElementById('infoBar');
       const resultCount = document.getElementById('resultCount');
+      const featuredSection = document.getElementById('featuredSection');
       
       // Update stats
       document.getElementById('totalCount').textContent = data.length;
       document.getElementById('netflixCount').textContent = data.filter(d => d.platform === 'Netflix').length;
       document.getElementById('hboCount').textContent = data.filter(d => d.platform === 'HBO Max').length;
       document.getElementById('skyCount').textContent = data.filter(d => d.platform === 'SkyShowtime').length;
+      
+      // Featured section — top 12 seriálov
+      const topData = [...data].sort((a,b) => b.rating - a.rating).slice(0, 12);
+      const platforms = {};
+      topData.forEach(item => {
+        if (!platforms[item.platform]) platforms[item.platform] = [];
+        platforms[item.platform].push(item);
+      });
+      
+      let featuredHTML = '';
+      for (const [platform, items] of Object.entries(platforms)) {
+        const platformClass = platform.toLowerCase().replace(' ', '');
+        featuredHTML += `<div class="featured-title">🏆 TOP na ${platform}</div>`;
+        featuredHTML += '<div class="featured-grid">';
+        items.slice(0, 4).forEach(item => {
+          featuredHTML += `
+            <div class="featured-card featured-card-${platformClass}">
+              <div class="featured-card-bg">🎬</div>
+              <div class="featured-card-info">
+                <div class="featured-card-title">${item.title}</div>
+                <div class="featured-card-meta">
+                  <span>${item.year}</span>
+                  <span class="featured-card-rating">${item.rating}%</span>
+                </div>
+              </div>
+            </div>
+          `;
+        });
+        featuredHTML += '</div>';
+      }
+      featuredSection.innerHTML = featuredHTML;
       
       // Populate genres
       const genres = new Set();
