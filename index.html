@@ -155,7 +155,7 @@
     <div class="stats">
       <div class="stat">
         <div class="stat-val" id="totalCount">0</div>
-        <div class="stat-label">Seriálov spolu</div>
+        <div class="stat-label">Titulov spolu</div>
       </div>
       <div class="stat">
         <div class="stat-val" id="netflixCount">0</div>
@@ -304,11 +304,8 @@
       }
       featuredSection.innerHTML = featuredHTML;
       
-      // Populate years (decades + individual years)
-      const years = [...new Set(data.map(d => d.year).filter(Boolean))].sort((a,b) => b-a);
-      const decades = [...new Set(years.map(y => Math.floor(y/10)*10))];
-      decades.forEach(d => { const o = document.createElement('option'); o.value = 'd' + d; o.textContent = d + 's'; yearFilter.appendChild(o); });
-      years.forEach(y => { const o = document.createElement('option'); o.value = y; o.textContent = y; yearFilter.appendChild(o); });
+      // Year thresholds
+      [2025, 2024, 2023, 2022, 2020, 2015, 2010, 2000].forEach(y => { const o = document.createElement('option'); o.value = y; o.textContent = '≥ ' + y; yearFilter.appendChild(o); });
 
       // Populate genres
       const genres = new Set();
@@ -338,7 +335,7 @@
           const matchRating = item.rating >= minR;
           const matchGenre = !genre || (item.genres || []).includes(genre);
           const matchPlatform = !platform || item.platform === platform;
-          const matchYear = !yr || (yr[0] === 'd' ? Math.floor(item.year/10)*10 === +yr.slice(1) : item.year === +yr);
+          const matchYear = !yr || item.year >= +yr;
           return matchSearch && matchType && matchRating && matchGenre && matchPlatform && matchYear;
         }).sort((a,b) => b.rating - a.rating);
         
