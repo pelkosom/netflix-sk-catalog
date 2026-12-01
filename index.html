@@ -13,6 +13,15 @@
     h1 { font-size: 2rem; margin-bottom: 0.5rem; color: #fff; }
     .subtitle { font-size: 1rem; color: #999; margin-bottom: 1rem; }
     
+    .watch-section { margin-bottom: 2rem; }
+    .watch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 0.75rem; }
+    .watch-card { position: relative; background: #1a1a1a; border-radius: 6px; overflow: hidden; font-size: 0.75rem; }
+    .watch-card a { color: #fff; text-decoration: none; display: block; }
+    .watch-card img, .watch-card .wph { width: 100%; aspect-ratio: 2/3; object-fit: cover; display: block; background: #333; }
+    .watch-card .wt { padding: 0.35rem 0.4rem; line-height: 1.2; }
+    .watch-card .wr { position: absolute; top: 4px; right: 4px; background: rgba(0,0,0,0.85); color: #fff; border: 0; border-radius: 50%; width: 24px; height: 24px; cursor: pointer; font-size: 14px; }
+    .link-watch { background: #333; color: #fff; border: 0; cursor: pointer; font: inherit; }
+    .link-watch.on { background: #4ade80; color: #000; }
     .featured-section { margin-bottom: 3rem; }
     .featured-title { font-size: 1.3rem; font-weight: 600; margin-bottom: 1.5rem; color: #fff; text-transform: uppercase; letter-spacing: 0.05em; }
     .featured-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 3rem; }
@@ -150,6 +159,8 @@
     </header>
     
     
+    <div class="watch-section" id="watchSection"></div>
+
     <div class="stats">
       <div class="stat">
         <div class="stat-val" id="totalCount">0</div>
@@ -256,7 +267,31 @@
       </svg>`;
     }
     
+    const WKEY = 'watchlist-v1';
+    const keyOf = item => item.platform + '|' + item.csfd;
+    let watch = JSON.parse(localStorage.getItem(WKEY) || '[]');
+    const saveWatch = () => localStorage.setItem(WKEY, JSON.stringify(watch));
+    function renderWatch() {
+      const el = document.getElementById('watchSection');
+      const items = watch.map(k => data.find(d => keyOf(d) === k)).filter(Boolean);
+      if (!items.length) { el.innerHTML = '<div class="featured-title">📌 Na pozeranie</div><p style="color:#999;font-size:0.9rem">Zatiaľ prázdne – pridaj tlačidlom „+ Pozrieť“ pri titule.</p>'; return; }
+      el.innerHTML = `<div class="featured-title">📌 Na pozeranie (${items.length})</div><div class="watch-grid">` + items.map(i => `
+        <div class="watch-card">
+          <a href="${i.url || i.csfd}" target="_blank" rel="noopener">
+            ${i.poster ? `<img src="${i.poster}" loading="lazy" alt="">` : '<div class="wph"></div>'}
+            <div class="wt">${i.title}<br><span style="color:#999">${i.platform} • ${i.rating}%</span></div>
+          </a>
+          <button class="wr" title="Odstrániť" onclick="toggleWatch('${keyOf(i).replace(/'/g, "\\'")}')">✕</button>
+        </div>`).join('') + '</div>';
+    }
+    function toggleWatch(k) {
+      watch = watch.includes(k) ? watch.filter(x => x !== k) : [k, ...watch];
+      saveWatch(); renderWatch();
+      document.querySelectorAll('.link-watch').forEach(b => { const on = watch.includes(b.dataset.k); b.classList.toggle('on', on); b.textContent = on ? '✓ V zozname' : '+ Pozrieť'; });
+    }
+
     function init() {
+      renderWatch();
       const grid = document.getElementById('grid');
       const search = document.getElementById('search');
       const typeFilter = document.getElementById('typeFilter');
@@ -339,6 +374,7 @@
               <div class="card-links">
                 ${item.url ? `<a href="${item.url}" target="_blank" class="card-link link-platform">▶ ${item.platform}</a>` : ''}
                 <a href="${item.csfd}" target="_blank" class="card-link link-csfd">📺 ČSFD</a>
+                <button class="card-link link-watch ${watch.includes(keyOf(item)) ? 'on' : ''}" data-k="${keyOf(item).replace(/"/g, '&quot;')}" onclick="toggleWatch(this.dataset.k)">${watch.includes(keyOf(item)) ? '✓ V zozname' : '+ Pozrieť'}</button>
               </div>
             </div>
           </div>
