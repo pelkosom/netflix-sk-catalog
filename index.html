@@ -36,6 +36,8 @@
     .featured-card-netflix { background: linear-gradient(135deg, #e50914 0%, #831010 100%); }
     .featured-card-hbomax { background: linear-gradient(135deg, #2bcf3c 0%, #1a7a26 100%); }
     .featured-card-skyshowtime { background: linear-gradient(135deg, #0066ff 0%, #003d99 100%); }
+    .featured-card { display:block; text-decoration:none; color:#fff; }
+    .featured-poster { width:100%; aspect-ratio:2/3; object-fit:cover; border-radius:6px; margin-bottom:0.5rem; display:block; }
     .featured-card-title { font-weight: 700; font-size: 1.1rem; margin-bottom: 0.5rem; }
     .featured-card-rating { font-size: 0.9rem; color: #4ade80; font-weight: 600; }
     
@@ -203,6 +205,13 @@
       </div>
       
       <div class="control-group">
+        <label for="yearFilter">📅 Rok</label>
+        <select id="yearFilter">
+          <option value="">Všetky roky</option>
+        </select>
+      </div>
+
+      <div class="control-group">
         <label for="genreFilter">🎭 Žáner</label>
         <select id="genreFilter">
           <option value="">Všetky žánre</option>
@@ -256,6 +265,7 @@
       const minRating = document.getElementById('minRating');
       const platformFilter = document.getElementById('platformFilter');
       const genreFilter = document.getElementById('genreFilter');
+      const yearFilter = document.getElementById('yearFilter');
       const ratingVal = document.getElementById('ratingVal');
       const infoBar = document.getElementById('infoBar');
       const resultCount = document.getElementById('resultCount');
@@ -282,20 +292,27 @@
         featuredHTML += '<div class="featured-grid">';
         items.slice(0, 4).forEach(item => {
           featuredHTML += `
-            <div class="featured-card featured-card-${platformClass}" onclick="document.getElementById('search').value=''; document.getElementById('platformFilter').value='${item.platform}'; render();">
+            <a class="featured-card featured-card-${platformClass}" href="${item.url || item.csfd}" target="_blank" rel="noopener">
+              ${item.poster ? `<img class="featured-poster" src="${item.poster}" loading="lazy" alt="">` : ''}
               <div class="featured-card-title">${item.title}</div>
               <div class="featured-card-rating">⭐ ${item.rating}%</div>
               <div style="font-size: 0.8rem; color: rgba(255,255,255,0.7); margin-top: 0.5rem;">${item.year}</div>
-            </div>
+            </a>
           `;
         });
         featuredHTML += '</div>';
       }
       featuredSection.innerHTML = featuredHTML;
       
+      // Populate years (decades + individual years)
+      const years = [...new Set(data.map(d => d.year).filter(Boolean))].sort((a,b) => b-a);
+      const decades = [...new Set(years.map(y => Math.floor(y/10)*10))];
+      decades.forEach(d => { const o = document.createElement('option'); o.value = 'd' + d; o.textContent = d + 's'; yearFilter.appendChild(o); });
+      years.forEach(y => { const o = document.createElement('option'); o.value = y; o.textContent = y; yearFilter.appendChild(o); });
+
       // Populate genres
       const genres = new Set();
-      data.forEach(item => item.genres.forEach(g => genres.add(g)));
+      data.forEach(item => (item.genres || []).forEach(g => genres.add(g)));
       [...genres].sort().forEach(g => {
         const opt = document.createElement('option');
         opt.value = g;
@@ -313,14 +330,16 @@
         const minR = parseInt(minRating.value);
         const genre = genreFilter.value;
         const platform = platformFilter.value;
+        const yr = yearFilter.value;
         
         const filtered = data.filter(item => {
-          const matchSearch = !q || item.title.toLowerCase().includes(q) || item.genres.some(g => g.toLowerCase().includes(q));
+          const matchSearch = !q || item.title.toLowerCase().includes(q) || (item.genres || []).some(g => g.toLowerCase().includes(q));
           const matchType = !type || item.type === type;
           const matchRating = item.rating >= minR;
-          const matchGenre = !genre || item.genres.includes(genre);
+          const matchGenre = !genre || (item.genres || []).includes(genre);
           const matchPlatform = !platform || item.platform === platform;
-          return matchSearch && matchType && matchRating && matchGenre && matchPlatform;
+          const matchYear = !yr || (yr[0] === 'd' ? Math.floor(item.year/10)*10 === +yr.slice(1) : item.year === +yr);
+          return matchSearch && matchType && matchRating && matchGenre && matchPlatform && matchYear;
         }).sort((a,b) => b.rating - a.rating);
         
         resultCount.textContent = filtered.length;
@@ -347,7 +366,7 @@
               <div class="card-title">${item.title}</div>
               <div class="card-meta">${item.year} • ${item.type === 'serial' ? 'Seriál' : 'Film'}</div>
               <div class="card-genres">
-                ${item.genres.map(g => `<span class="tag">${g}</span>`).join('')}
+                ${(item.genres || []).map(g => `<span class="tag">${g}</span>`).join('')}
               </div>
               <div class="card-links">
                 ${item.url ? `<a href="${item.url}" target="_blank" class="card-link link-platform">▶ ${item.platform}</a>` : ''}
@@ -366,6 +385,7 @@
       });
       platformFilter.addEventListener('change', render);
       genreFilter.addEventListener('change', render);
+      yearFilter.addEventListener('change', render);
       
       render();
     }
