@@ -149,8 +149,6 @@
       <p class="subtitle">Netflix • HBO Max • SkyShowtime — CSFD Rating ≥75%</p>
     </header>
     
-    <!-- Featured Section -->
-    <div class="featured-section" id="featuredSection"></div>
     
     <div class="stats">
       <div class="stat">
@@ -269,7 +267,6 @@
       const ratingVal = document.getElementById('ratingVal');
       const infoBar = document.getElementById('infoBar');
       const resultCount = document.getElementById('resultCount');
-      const featuredSection = document.getElementById('featuredSection');
       
       // Update stats
       document.getElementById('totalCount').textContent = data.length;
@@ -277,32 +274,6 @@
       document.getElementById('hboCount').textContent = data.filter(d => d.platform === 'HBO Max').length;
       document.getElementById('skyCount').textContent = data.filter(d => d.platform === 'SkyShowtime').length;
       
-      // Featured section
-      const topData = [...data].sort((a,b) => b.rating - a.rating).slice(0, 12);
-      const platforms = {};
-      topData.forEach(item => {
-        if (!platforms[item.platform]) platforms[item.platform] = [];
-        platforms[item.platform].push(item);
-      });
-      
-      let featuredHTML = '';
-      for (const [platform, items] of Object.entries(platforms)) {
-        const platformClass = platform.toLowerCase().replace(' ', '');
-        featuredHTML += `<div class="featured-title">🏆 TOP na ${platform}</div>`;
-        featuredHTML += '<div class="featured-grid">';
-        items.slice(0, 4).forEach(item => {
-          featuredHTML += `
-            <a class="featured-card featured-card-${platformClass}" href="${item.url || item.csfd}" target="_blank" rel="noopener">
-              ${item.poster ? `<img class="featured-poster" src="${item.poster}" loading="lazy" alt="">` : ''}
-              <div class="featured-card-title">${item.title}</div>
-              <div class="featured-card-rating">⭐ ${item.rating}%</div>
-              <div style="font-size: 0.8rem; color: rgba(255,255,255,0.7); margin-top: 0.5rem;">${item.year}</div>
-            </a>
-          `;
-        });
-        featuredHTML += '</div>';
-      }
-      featuredSection.innerHTML = featuredHTML;
       
       // Year thresholds
       [2025, 2024, 2023, 2022, 2020, 2015, 2010, 2000].forEach(y => { const o = document.createElement('option'); o.value = y; o.textContent = '≥ ' + y; yearFilter.appendChild(o); });
